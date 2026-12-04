@@ -36,22 +36,22 @@ def calculate_buy_score(
 
     final_score = int(np.clip(round(0.6 * hist_score + 0.4 * forecast_score), 0, 100))
 
-    if final_score >= 70:
+    if final_score >= 80:
         return (
             final_score,
             "BUY_NOW",
-            "Buy Now — Price is near its low or expected to rise next month.",
+            "Prime Time to Buy — Price is near its 24-month low or expected to rise next month.",
         )
-    if final_score >= 45:
+    if final_score >= 60:
         return (
             final_score,
-            "FAIR_PRICE",
-            "Fair Price — Reasonable time to buy, though minor dips are possible.",
+            "WAIT",
+            "Not the best time to buy — you can wait until the price drops.",
         )
     return (
         final_score,
         "WAIT",
-        "Wait — Price is currently high or forecasted to drop soon.",
+        "Hold Off — Price is near its peak; wait for a steeper drop before buying.",
     )
 
 

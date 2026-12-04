@@ -1,14 +1,17 @@
+import { AlertTriangle, Clock, Zap } from 'lucide-react'
 import { getStatusMeta } from '../utils/formatters'
 
-export default function BuyScoreGauge({ score = 0, status = 'FAIR_PRICE', advice = '' }) {
+export default function BuyScoreGauge({ score = 0, status = 'WAIT', advice = '' }) {
   const clamped = Math.max(0, Math.min(100, Number(score) || 0))
-  const meta = getStatusMeta(status)
+  const meta = getStatusMeta(status, clamped)
 
   const size = 148
   const strokeWidth = 11
   const radius = (size - strokeWidth) / 2
   const circumference = 2 * Math.PI * radius
   const dashOffset = circumference * (1 - clamped / 100)
+
+  const VerdictIcon = clamped >= 80 ? Zap : clamped >= 60 ? Clock : AlertTriangle
 
   return (
     <div
@@ -52,8 +55,8 @@ export default function BuyScoreGauge({ score = 0, status = 'FAIR_PRICE', advice
         </div>
       </div>
 
-      {/* Status Pill + ML Advice */}
-      <div className="min-w-0 flex-1 space-y-2.5 text-center sm:text-left">
+      {/* Status Pill + High-Contrast ML Advice Callout */}
+      <div className="min-w-0 flex-1 space-y-3 text-center sm:text-left">
         <div className="flex flex-wrap items-center justify-center gap-2 sm:justify-start">
           <span
             className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-bold uppercase tracking-widest ${meta.pillClass}`}
@@ -69,7 +72,14 @@ export default function BuyScoreGauge({ score = 0, status = 'FAIR_PRICE', advice
           </span>
         </div>
 
-        <p className="text-sm leading-relaxed text-slate-200">{advice}</p>
+        <div
+          className={`flex items-start gap-3 rounded-xl border border-white/10 border-l-4 px-4 py-3 text-left backdrop-blur-sm ${meta.adviceClass}`}
+        >
+          <VerdictIcon className={`mt-0.5 h-5 w-5 shrink-0 ${meta.iconColorClass}`} />
+          <p className="text-base font-semibold leading-snug tracking-wide text-white sm:text-lg">
+            {advice}
+          </p>
+        </div>
       </div>
     </div>
   )
