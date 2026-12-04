@@ -1,0 +1,54 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Barlow Condensed", sans-serif;
+  --font-sans: "Inter", sans-serif;
+  --color-carbon: #0b0d12;
+  --color-panel: #141821;
+  --color-panel-elevated: #1a202c;
+  --color-racing-red: #e11d48;
+  --color-accent-green: #22c55e;
+  --color-accent-amber: #f59e0b;
+}
+
+@layer base {
+  body {
+    font-family: "Inter", system-ui, -apple-system, sans-serif;
+    background-color: #0b0d12;
+    color: #f4f6fa;
+    margin: 0;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: "Barlow Condensed", system-ui, sans-serif;
+  }
+}
+
+/* Subtle telemetry grid backdrop for hero & charts */
+.telemetry-grid {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+/* Custom sleek scrollbar for searchable dropdown */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 6px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: #0b0d12;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: #273043;
+  border-radius: 9999px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: #e11d48;
+}
